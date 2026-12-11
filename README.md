@@ -3,6 +3,7 @@
 To write a program for setting up Spring Security in a Spring Boot project to secure endpoints with basic authentication and role-based access control.
 
 ## ALGORITHM:
+```
 1.Create a Spring Boot Project with the following dependencies:
 2.Spring Web
 3.Spring Security
@@ -13,9 +14,11 @@ To write a program for setting up Spring Security in a Spring Boot project to se
 8.Secure your REST endpoints using annotations or in the security config class.
 9.Run and test the app using a browser or Postman:
 10.Secure endpoints will prompt for username and password.
+```
 
 ## PROGRAM CODE:
-###pom.xml (Dependencies) ```
+###pom.xml (Dependencies)
+```
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
@@ -58,7 +61,65 @@ To write a program for setting up Spring Security in a Spring Boot project to se
 	</properties>
 </project>
 
+
 ```
+### HomeController.java
+```
+package com.example.Setting_Up_Spring_Security_in_a_Spring_Boot_Project;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class HomeController {
+
+    @GetMapping("/")
+    public String home() {
+        return "home";
+    }
+
+    @GetMapping("/home")
+    public String homePage() {
+        return "home";
+    }
+
+    @GetMapping("/public")
+    public String publicPage() {
+        return "public";
+    }
+
+    @GetMapping("/dashboard")
+    public String dashboard(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        model.addAttribute("username", auth.getName());
+        model.addAttribute("roles", auth.getAuthorities());
+        return "dashboard";
+    }
+
+    @GetMapping("/user/profile")
+    public String userProfile(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        model.addAttribute("username", auth.getName());
+        return "user-profile";
+    }
+
+    @GetMapping("/admin/panel")
+    public String adminPanel(Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        model.addAttribute("username", auth.getName());
+        return "admin-panel";
+    }
+
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+}
+```
+
 ### SecurityConfig.java (Spring Boot 3.x / Spring Security 6+)
 ```
 package com.example.Setting_Up_Spring_Security_in_a_Spring_Boot_Project;
@@ -124,62 +185,13 @@ public class SecurityConfig {
     }
 }
 ```
+### output:
+#### home
+<img width="1048" height="674" alt="Screenshot 2026-12-11 094142" src="https://github.com/user-attachments/assets/3dba809a-5347-4085-ac4c-355893834fe4" />
 
-# HomeController.java
-```
-package com.example.Setting_Up_Spring_Security_in_a_Spring_Boot_Project;
+#### main
+<img width="1037" height="422" alt="Screenshot 2026-12-11 094150" src="https://github.com/user-attachments/assets/261f2b35-b0e2-4b20-b679-aa8ca5393710" />
 
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
 
-@Controller
-public class HomeController {
-
-    @GetMapping("/")
-    public String home() {
-        return "home";
-    }
-
-    @GetMapping("/home")
-    public String homePage() {
-        return "home";
-    }
-
-    @GetMapping("/public")
-    public String publicPage() {
-        return "public";
-    }
-
-    @GetMapping("/dashboard")
-    public String dashboard(Model model) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        model.addAttribute("username", auth.getName());
-        model.addAttribute("roles", auth.getAuthorities());
-        return "dashboard";
-    }
-
-    @GetMapping("/user/profile")
-    public String userProfile(Model model) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        model.addAttribute("username", auth.getName());
-        return "user-profile";
-    }
-
-    @GetMapping("/admin/panel")
-    public String adminPanel(Model model) {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        model.addAttribute("username", auth.getName());
-        return "admin-panel";
-    }
-
-    @GetMapping("/login")
-    public String login() {
-        return "login";
-    }
-}
-```
-
-# output:
+### Result:
+Hence the Spring Security is implemented successfully
